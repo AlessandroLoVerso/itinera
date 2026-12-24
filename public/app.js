@@ -437,7 +437,7 @@ function solveOrder(C, startIdx, endIdx, loop) {
     return c;
   };
 
-  let best;
+  let best = middle.slice();
   if (middle.length <= 8) {
     // Ricerca esaustiva
     let bestCost = Infinity;
@@ -589,6 +589,12 @@ async function computeRoute() {
     if (state.optimize && points.length > 2) {
       setStatus("Calcolo l'ordine più veloce…");
       const C = await timeMatrix(points);
+      // Una tappa senza collegamenti (es. un'isola in bici) renderebbe infinito ogni ordine
+      const cut = points.filter((_, i) => i > 0 && !Number.isFinite(C[0][i]) && !Number.isFinite(C[i][0]));
+      if (cut.length) {
+        const p = cut.length === points.length - 1 ? points[0] : cut[0];
+        throw new Error(`“${p.name}” non è raggiungibile con questo mezzo. Toglila o cambia mezzo.`);
+      }
       seq = solveOrder(C, 0, endIdx, loop);
     } else {
       seq = [...points.keys()];

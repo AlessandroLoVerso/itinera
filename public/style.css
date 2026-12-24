@@ -1,6 +1,9 @@
 /* Layout: mappa a tutto schermo. Telefono: bottom sheet trascinabile (peek / metà / pieno).
    Tablet: sheet centrato. Telefono in orizzontale e desktop: pannello flottante a sinistra.
    Il colore del mezzo scelto (--mode) tinge percorso, pulsanti, riepilogo. */
+/* display:flex/grid delle classi vincerebbe sull'attributo hidden */
+[hidden] { display: none !important; }
+
 :root {
   --bg: #eef1f6;
   --panel: rgba(255, 255, 255, 0.86);
